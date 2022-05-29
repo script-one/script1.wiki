@@ -1,16 +1,20 @@
 # Script1
 
-Script1 is a programming language inspired by C and JavaScript. 
+Script1 is a meta programming language that can be translated to JavaScript / Python / Dart. 
 
-Programming language can be devided into strong typed and weak typed.
+You may use the translator s1 to translate script1 code `*.s1` into `*.js` `*.py` `*.dart`.
 
-Strong typed language, such as C / C++ / C# / Java are hard to write but run fast.
+## S1 translator
 
-Weak typed language, such as Python / JavaScript are easy to write but run slow.
+```
+$ s1 sample.s1 -o samole.js   // output JavaScript
+$ deno run sample.js          // run sample.js
 
-Script1 try to extend weak typed syntax by set default value, so that compiler may inferred variable type automatically.
+$ s1 sample.s1 -o sample.py    // output python
+$ python sample.py             // run sample.py
 
-If the type information is enough, Script1 will run as fast as C.
-
+$ s1 sample.s1 -o sample.dart // output dart
+$ dart run sample.dart        // run sample.dart
+```
 
 
