@@ -1,14 +1,14 @@
-# Cajson examples
+# Script1 examples
 
 ## Hello
 
-```cajson
+```s1
 print('Hello World!')
 ```
 
 ## Function
 
-```cajson
+```s1
 
 main:fn() {
   print('Hello World!')
@@ -19,7 +19,7 @@ main()
 
 ## Loop
 
-```cajson
+```s1
 sum:fn(n) {
   i=1
   s=0
@@ -34,7 +34,7 @@ print('sum(10)='+sum(10))
 
 Strong typed
 
-```cajson
+```s1
 sum:fn(n=0) {
   i=1
   s=0
@@ -49,9 +49,9 @@ print('sum(10)='+sum(10))
 
 ## json
 
-file: mt.cj
+file: mt.s1
 
-```cajson
+```s1
 e2c:{dog:'狗' cat:'貓' a:'一隻' the:'這隻' chase:'追' bite:'咬'}
 
 translate:fn(ewords) {
@@ -69,14 +69,14 @@ print(c)
 run
 
 ```
-$ cj mt.cj
+$ s1 mt.s1
 
 ['一隻' '狗' '追' '一隻' '貓']
 ```
 
 Strong typed
 
-```cajson
+```s1
 e2c:{dog:'狗' cat:'貓' a:'一隻' the:'這隻' chase:'追' bite:'咬'}
 
 translate:fn(ewords=['']) {

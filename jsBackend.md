@@ -1,10 +1,10 @@
 # Backend JavaScript
 
-## sum.cj
+## sum.s1
 
-> $ cj sum.cj -o sum.js
+> $ s1 sum.s1 -o sum.js
 
-sum.cj
+sum.s1
 
 ```
 sum:fn(n) {
@@ -34,11 +34,11 @@ const sum=function(n) {
 print('sum(10)='+sum(10))
 ```
 
-## mt.cj
+## mt.s1
 
-> $ cj mt.cj -o mt.js
+> $ s1 mt.s1 -o mt.js
 
-```cj
+```s1
 e2c:{dog:'狗', cat:'貓', a:'一隻', the:'這隻', chase:'追', bite:'咬'}
 
 translate:fn(ewords) {

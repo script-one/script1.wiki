@@ -1,6 +1,7 @@
-# Cajson Compiler
+# Script1 Compiler
 
-* [Frontend cj](cj)
-* [Backend JavaScript](jsBackend)
-* [Backend C](cBackend)
-* [Backend LLVM](llvm)
+* [Frontend s1](s1)
+* [Backend - JavaScript](jsBackend)
+* [Backend - Python](pyBackend)
+* [Backend - Dart](dartBackend)
+* [Backend - LLVM](llvm)
