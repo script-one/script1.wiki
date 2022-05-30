@@ -1,34 +1,53 @@
 # Script1 -- EBNF
 
 ```EBNF
+prog = stmts
+
 stmts = stmt*
 
 block = { stmts }
 
-stmt = while expr stmt           | 
+stmt = block                     |
+       import str as id          |
+       function                  |
+       class id { function* }    |
+       while expr stmt           | 
        if expr stmt (else stmt)? |
-       for id (in|of) expr stmt  |
-       for id=expr to expr step expr stmt |
-       return expr               |
+       for id in expr stmt       |
+       try stmt catch expr stmt  |
+       throw expr                |
+       (return|?) expr           |
        continue                  |
        break                     |
-       (id=)? expr
+       assign
 
-expr = item (op2 expr)*
+assign = term(:type)?= expr
 
-item = Num | Str | function | array | block | ( expr ) | term
+params = (assign*)
 
-function = fn (params) block
+type = [^=),]*
 
-params = param*
+function = fn(:id)? id(params) block
 
-param = id (:expr)?
+lambda = fn (params) { expr }
+
+expr = bexpr (? expr : expr)
+
+bexpr = item (op2 expr)?
+
+item = str | array | lambda | map | factor
+
+factor = (!-~) factor | num | ( expr ) | term
+
+term = (await|new)? pid ( [expr] | . id | args )*
+
+pid = (@|$)? id
 
 array = [ expr* ]
 
-args  = ( expr* )
+map = { (str:expr)* }
 
-term =  id ( [expr] | . id | args )*
+args  = ( expr* ','? )
 
 num : integer | float
 str : '...'
