@@ -2,11 +2,11 @@
 
 * [Home](Home)
 * [Example](example)
-* [Syntax](syntax)
 * [EBNF](ebnf)
-* [Compiler](compiler)
 
 <!--
+* [Syntax](syntax)
+* [Compiler](compiler)
 * [Download](download)
 * [Documentation](doc)
 * [Community](community)

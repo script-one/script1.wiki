@@ -1,6 +1,6 @@
 # Script1 Compiler
 
-Script1 translatorr s1 will compile *.s1 into *.ll file for LLVM, and use the LLVM backend to compile *.ll into execution file.   
+Script1 translator s1 will compile *.s1 into *.ll file for LLVM, and use the LLVM backend to compile *.ll into execution file.   
 
 ## s1
 

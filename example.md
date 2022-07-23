@@ -3,90 +3,93 @@
 ## Hello
 
 ```s1
-print('Hello World!')
+name:='script1'
+log('hello '+name)
+```
+run:
+
+```
+$ ./s1 -m prog/hello.s1 -o out/hello.js   
+$ deno run out/hello.js
+hello script1
 ```
 
-## Function
+## if
 
 ```s1
+a:=3
+b:=5
+c:=0
+if (a>b)
+    c=a
+else
+    c=b
+log('c=', c)
+```
 
-main:fn() {
-  print('Hello World!')
+## while
+
+```s1
+i:=1
+s:=0
+n:=10
+while (i<=n) {
+    s=s+i
+    i=i+1
+}
+log('sum(10)=', s)
+```
+
+## for
+
+```s1
+a := [5, 4, 3, 2, 1]
+
+for o in a log(o)
+
+for i in range(1, 10, 2) log(i)
+
+for i in range(1, 10) {
+    if (i == 2) continue
+    log(i)
+    if (i == 5) break
+}
+```
+
+## function
+
+```s1
+fn:int sum(n) {
+    s:=0
+    for i in range(1, n+1) s=s+i
+    return s
 }
 
-main()
+log('sum(10)=', sum(10))
+
 ```
 
-## Loop
+## map
 
 ```s1
-sum:fn(n) {
-  i=1
-  s=0
-  while (i<10) {
-    s = s + i
-  }
-  return s
-}
+e2c:={'dog':'狗', 'cat':'貓', 'a':'一隻', 'the':'這隻', 'chase':'追', 'bite':'吃'}
 
-print('sum(10)='+sum(10))
-```
-
-Strong typed
-
-```s1
-sum:fn(n=0) {
-  i=1
-  s=0
-  while (i<10) {
-    s = s + i
-  }
-  return s
-}
-
-print('sum(10)='+sum(10))
-```
-
-## json
-
-file: mt.s1
-
-```s1
-e2c:{dog:'狗' cat:'貓' a:'一隻' the:'這隻' chase:'追' bite:'咬'}
-
-translate:fn(ewords) {
-  cwords = []
-  for (e in ewords) {
-    cwords.push(e2c[e])
+fn:List translate(ewords) {
+  cwords:=[]
+  for e in ewords {
+    cwords = push(cwords, e2c[e])
   }
   return cwords
 }
 
-c = translate(['a', 'dog', 'chase', 'a', 'cat'])
-print(c)
+c := translate(['a','dog','chase','a','cat'])
+log(c)
 ```
 
 run
 
 ```
-$ s1 mt.s1
-
-['一隻' '狗' '追' '一隻' '貓']
-```
-
-Strong typed
-
-```s1
-e2c:{dog:'狗' cat:'貓' a:'一隻' the:'這隻' chase:'追' bite:'咬'}
-
-translate:fn(ewords=['']) {
-  cwords = []
-  for e in ewords {
-    cwords.push(e2c[e])
-  }
-  return cwords
-}
-
-c = translate(['a' 'dog' 'chase' 'a' 'cat'])
-print(c)
+$ ./s1 -m prog/mt.s1 -o out/mt.js         
+$ deno run out/mt.js      
+[ "一隻", "狗", "追", "一隻", "貓" ]
 ```
